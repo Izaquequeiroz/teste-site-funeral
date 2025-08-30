@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Memorial Virtual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="cinzel-font text-2xl text-gray-800">Meu Dashboard</h1>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-gray-700"></span>
+                    <button onclick="logout()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                        Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Status do Memorial -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8" id="memorialStatus">
+            <h2 class="cinzel-font text-xl text-gray-800 mb-4">Status do Seu Memorial</h2>
+            <div class="text-center py-8">
+                <i class="fas fa-plus-circle text-4xl text-gray-400 mb-4"></i>
+                <p class="text-gray-600">Você ainda não criou um memorial</p>
+                <button onclick="showCreateForm()" class="mt-4 bg-amber-600 text-white px-6 py-2 rounded-lg hover:bg-amber-700 transition-colors">
+                    Criar Memorial
+                </button>
+            </div>
+        </div>
+
+        <!-- Formulário de Criação -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8 hidden" id="createForm">
+            <h2 class="cinzel-font text-xl text-gray-800 mb-4">Criar Novo Memorial</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-gray-700 mb-2">Nome do Falecido *</label>
+                    <input type="text" id="memorialName" class="w-full p-3 border border-gray-300 rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2">Data de Nascimento</label>
+                    <input type="date" id="birthDate" class="w-full p-3 border border-gray-300 rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2">Data de Falecimento *</label>
+                    <input type="date" id="deathDate" class="w-full p-3 border border-gray-300 rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2">Local de Sepultamento</label>
+                    <input type="text" id="burialPlace" class="w-full p-3 border border-gray-300 rounded-lg">
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2">Biografia *</label>
+                <textarea id="biography" rows="6" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Conte a história de vida do ente querido..."></textarea>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2">Foto Principal</label>
+                <input type="file" id="mainPhoto" accept="image/*" class="w-full p-3 border border-gray-300 rounded-lg">
+            </div>
+
+            <div class="flex space-x-4">
+                <button onclick="hideCreateForm()" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-400 transition-colors">
+                    Cancelar
+                </button>
+                <button onclick="createMemorial()" class="bg-amber-600 text-white px-6 py-2 rounded-lg hover:bg-amber-700 transition-colors">
+                    Criar Memorial
+                </button>
+            </div>
+        </div>
+
+        <!-- Memorial Existente -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8 hidden" id="existingMemorial">
+            <h2 class="cinzel-font text-xl text-gray-800 mb-4">Seu Memorial</h2>
+            
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 id="memorialTitle" class="text-lg font-semibold"></h3>
+                    <p id="memorialStatusText" class="text-sm text-gray-600"></p>
+                </div>
+                <button onclick="editMemorial()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Editar
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <img id="memorialImage" src="" alt="" class="w-full h-64 object-cover rounded-lg mb-4">
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-2">Informações:</h4>
+                    <p id="memorialDates" class="text-gray-700 mb-4"></p>
+                    <p id="memorialBiography" class="text-gray-700"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

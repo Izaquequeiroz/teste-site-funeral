@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Memorial Virtual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-md">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <div class="text-center mb-8">
+                <h1 class="cinzel-font text-3xl text-gray-800 mb-2">Memorial Virtual</h1>
+                <p class="text-gray-600">Entre na sua conta ou cadastre-se</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="mb-8">
+                <h2 class="text-xl font-semibold mb-4">Entrar</h2>
+                <input type="email" id="loginEmail" placeholder="Seu email" class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+                <input type="password" id="loginPassword" placeholder="Sua senha" class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+                <button onclick="login()" class="w-full bg-amber-600 text-white p-3 rounded-lg hover:bg-amber-700 transition-colors">
+                    Entrar
+                </button>
+                <p class="text-center mt-4 text-gray-600">
+                    Não tem conta? <a href="#" onclick="showSignup()" class="text-amber-600 hover:underline">Cadastre-se</a>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="hidden">
+                <h2 class="text-xl font-semibold mb-4">Criar Conta</h2>
+                <input type="text" id="signupName" placeholder="Seu nome completo" class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+                <input type="email" id="signupEmail" placeholder="Seu email" class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+                <input type="password" id="signupPassword" placeholder="Crie uma senha" class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+                <button onclick="signup()" class="w-full bg-amber-600 text-white p-3 rounded-lg hover:bg-amber-700 transition-colors">
+                    Criar Conta
+                </button>
+                <p class="text-center mt-4 text-gray-600">
+                    Já tem conta? <a href="#" onclick="showLogin()" class="text-amber-600 hover:underline">Entrar</a>
+                </p>
+            </div>
+
+            <!-- Admin Login -->
+            <div class="mt-8 pt-8 border-t border-gray-200">
+                <h3 class="text-sm text-gray-600 mb-2">Acesso Administrativo</h3>
+                <input type="password" id="adminPassword" placeholder="Senha administrativa" class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+                <button onclick="adminLogin()" class="w-full bg-gray-600 text-white p-3 rounded-lg hover:bg-gray-700 transition-colors">
+                    Acessar Painel Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
